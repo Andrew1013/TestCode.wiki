@@ -38,12 +38,19 @@ void MyLibOnLoad()
     // Here sigaction() is used instead of signal() to block other signals
     //  until current signal returns.
     struct sigaction sa = {};
+
     memset(&sa, 0, sizeof(struct sigaction));
+
     sigemptyset(&sa.sa_mask);
+
     sa.sa_sigaction = MyLibCrashHandler;
+
     sa.sa_flags = SA_SIGINFO|SA_RESETHAND;  // Reset signal handler to system default after signal triggered
+
     sigaction(SIGBUS, &sa, NULL);
+
     sigaction(SIGSEGV, &sa, NULL);
+
 }
 
  
