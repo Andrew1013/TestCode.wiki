@@ -5,7 +5,6 @@
 但我們想要在這種情況下，還可以做一些處理，像是顯示出掛掉的 thread ID 之類的...
 
  
-
 在網路上找到了 How to handle SIGSEGV, but also generate a core dump 這篇文章，
 
 也順利的依照類似的方式達成需求了，
@@ -20,18 +19,22 @@
 
 像我的程式是一個 library 的話，就要先定義 library load 和 unload 時要執行的函式： 
 
-// Define DLL onload and onunload functions
-void __attribute__ ((constructor)) MyLibOnLoad();
-void __attribute__ ((destructor)) MyLibOnUnLoad();
 
- 
+
+// Define DLL onload and onunload functions
+
+void __attribute__ ((constructor)) MyLibOnLoad();
+
+void __attribute__ ((destructor)) MyLibOnUnLoad();
 
  接著在 load 函式中，設定 signal handler。
 
 下面的範例中我們抓了 SIGBUS 和 SIGSEGV 這兩種常見的 crash signal：
 
 void MyLibOnLoad()
+
 {
+
     // Register signal handler for following signals:
 
     //   SIGBUS:  Bus error (bad memory access)
@@ -58,6 +61,7 @@ void MyLibOnLoad()
 
 }
 
+
  
 
 要注意的是，我們在 sa_flags 中，有設定 SA_RESETHAND，
@@ -79,8 +83,11 @@ void MyLibOnLoad()
 在下面的範例中是將 crash 的 thread ID 寫到一個檔案去： 
 
 void MyLibCrashHandler(int nSignal, siginfo_t* si, void* arg)
+
 {
+
     // Get thread id
+
     pid_t nThreadID = syscall(SYS_gettid);
 
     // Write thread id into a file
