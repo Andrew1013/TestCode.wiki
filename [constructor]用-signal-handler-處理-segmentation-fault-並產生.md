@@ -33,10 +33,15 @@ void __attribute__ ((destructor)) MyLibOnUnLoad();
 void MyLibOnLoad()
 {
     // Register signal handler for following signals:
+
     //   SIGBUS:  Bus error (bad memory access)
+
     //   SIGSEGV: Invalid memory reference
+
     // Here sigaction() is used instead of signal() to block other signals
+
     //  until current signal returns.
+
     struct sigaction sa = {};
 
     memset(&sa, 0, sizeof(struct sigaction));
