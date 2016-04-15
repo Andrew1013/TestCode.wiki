@@ -1,8 +1,10 @@
 如果你希望的不僅僅是替換掉原有庫函數，而且還希望最終將函數邏輯傳遞到原有系統函數，那麼你可能需要用到RTLD_NEXT。系統可能提示RTLD_NEXT未定義，這裡給出了解決方案：
 
-==define _GNU_SOURCE==
+**define _GNU_SOURCE**
+
 or
-==# define RTLD_NEXT      ((void *) -1l)  ==
+
+**#define RTLD_NEXT      ((void *) -1l)**
 
 使用dlsym時候可能遇到連結錯誤，提示找不到dlsym。解決方法是編譯的時候加上-ldl編譯選項：
  
@@ -119,5 +121,6 @@ export LD_PRELOAD=""
  
 LD_PRELOAD能夠很方便地實現應用層的二進位相容，值得推廣。同時謹記LD_PRELOAD不可濫用，否則會干擾正常系統的功能。一般，用完後需要將LD_PRELOAD的內容清空。
 
-For GDB:
-==set environment LD_PRELOAD==
+For GDB
+
+**set environment LD_PRELOAD**
