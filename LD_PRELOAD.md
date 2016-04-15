@@ -97,7 +97,7 @@ Fork is called
 pid=0
 pid=12828
 
-export LD_PRELOAD=""
+export LD_PRELOAD="" or  unset LD_PRELOAD 
 ; clear preload path
  
 上面使用LD_PRELOAD的方法有個問題，它是一個持久的全域設置，可能會影響到./hello之外的程式的正常行為。一個更好的使用方法是直接執行：
